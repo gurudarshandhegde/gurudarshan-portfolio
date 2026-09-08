@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   title: "Gurudarshan D Hegde | SEO Expert in Bangalore | AEO & GEO",
   description:
     "Gurudarshan D Hegde is an SEO Expert in Bangalore with 3+ years of experience in SEO, AEO & GEO, helping brands improve search visibility and rankings.",
+  alternates: {
+    canonical: "https://gurudarshan-d-hegde.vercel.app/",
+  },
   icons: {
     icon: "/logo-mark.svg",
   },
