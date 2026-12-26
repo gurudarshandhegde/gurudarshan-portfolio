@@ -37,72 +37,38 @@ export default function BlogPage() {
   const featuredPost = paginatedPosts[0] ?? filteredPosts[0] ?? blogPosts[0];
 
   return (
-    <main className="min-h-screen bg-white text-zinc-900">
-      <header className="fixed left-0 right-0 top-0 z-50 border-b border-zinc-200/70 bg-white/90 backdrop-blur-md">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
-          <a href="/" className="flex items-center gap-3 text-lg font-bold tracking-tight">
-            <img src="/logo-mark.svg" alt="Gurudarshan logo" className="h-9 w-9 rounded-full object-cover" />
-            <span>GURUDARSHAN</span>
+    <main className="min-h-screen bg-[#f4f4f2] text-[#171717]">
+      <header className="border-b border-black/10 bg-white">
+        <div className="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between px-5 lg:px-8">
+          <a href="/" className="flex items-center gap-3 text-sm font-black tracking-[0.12em]">
+            <img src="/logo-mark.svg" alt="Gurudarshan D Hegde" className="h-10 w-10 rounded-full object-cover" />
+            GURUDARSHAN
           </a>
-
-          <nav className="flex items-center">
-            <a href="tel:+916362441641" className="rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-700">
-              Contact
-            </a>
-          </nav>
+          <a href="tel:+916362441641" className="rounded-full border border-black px-5 py-2.5 text-sm font-bold transition hover:bg-black hover:text-white">
+            Contact
+          </a>
         </div>
       </header>
 
-      <section className="mx-auto max-w-7xl px-6 pt-28 pb-16 lg:px-8">
-        <nav className="mb-8 flex items-center gap-2 text-sm text-zinc-500">
-          <a href="/" className="transition hover:text-zinc-900">
-            Home
-          </a>
-          <span>/</span>
-          <span className="text-zinc-900">Blog</span>
-        </nav>
-        <div className="overflow-hidden rounded-[2rem] border border-zinc-200 bg-zinc-50 shadow-sm">
-          <img
-            src={featuredPost.image}
-            alt={featuredPost.title}
-            className="h-[280px] w-full object-cover sm:h-[360px] lg:h-[440px]"
-          />
-
-          <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.2fr_0.8fr] lg:p-10">
+      <section className="bg-[#171717] text-white">
+        <div className="mx-auto max-w-[1280px] px-5 pb-12 pt-7 lg:px-8 lg:pb-16">
+          <nav className="flex items-center gap-3 text-sm text-white/55">
+            <a href="/" className="hover:text-white">Home</a><span>/</span><span className="text-white">Blog</span>
+          </nav>
+          <div className="mt-12 flex items-end justify-between gap-8">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500">
-                Latest publish
-              </p>
-              <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">
-                {featuredPost.title}
-              </h1>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-600 sm:text-lg">
-                {featuredPost.excerpt}
-              </p>
+              <p className="mb-5 text-xs font-bold uppercase tracking-[0.22em] text-white/55">Ideas, insight & practical guides</p>
+              <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-black leading-[0.82] tracking-[-0.065em]">Resources</h1>
             </div>
-
-            <div className="flex flex-col justify-center rounded-2xl border border-zinc-200 bg-white p-5">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
-                {featuredPost.category}
-              </span>
-              <p className="mt-4 text-sm text-zinc-500">
-                Published on {new Date(featuredPost.date).toLocaleDateString("en-GB", {
-                  day: "2-digit",
-                  month: "short",
-                  year: "numeric",
-                })}
-              </p>
-              <a
-                href="#posts"
-                className="mt-6 inline-flex w-fit rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-700"
-              >
-                Read article
-              </a>
-            </div>
+            <p className="hidden max-w-sm text-sm leading-6 text-white/60 md:block">
+              Search, AI discovery and performance marketing explained through clear, actionable perspectives.
+            </p>
           </div>
         </div>
+      </section>
 
-        <div className="mt-12 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+      <section className="mx-auto max-w-[1280px] px-5 py-10 lg:px-8 lg:py-14">
+        <div className="mb-8 flex flex-col gap-5 border-b border-black/10 pb-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2">
             {blogCategories.map((category) => (
               <button
@@ -138,8 +104,49 @@ export default function BlogPage() {
           </label>
         </div>
 
-        <div id="posts" className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {paginatedPosts.map((post) => (
+        <div className="overflow-hidden rounded-[2rem] border border-zinc-200 bg-zinc-50 shadow-sm">
+          <img
+            src={featuredPost.image}
+            alt={featuredPost.title}
+            className="h-[280px] w-full object-cover sm:h-[360px] lg:h-[440px]"
+          />
+
+          <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.2fr_0.8fr] lg:p-10">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500">
+                Latest publish
+              </p>
+              <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">
+                {featuredPost.title}
+              </h1>
+              <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-600 sm:text-lg">
+                {featuredPost.excerpt}
+              </p>
+            </div>
+
+            <div className="flex flex-col justify-center rounded-2xl border border-zinc-200 bg-white p-5">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
+                {featuredPost.category}
+              </span>
+              <p className="mt-4 text-sm text-zinc-500">
+                Published on {new Date(featuredPost.date).toLocaleDateString("en-GB", {
+                  day: "2-digit",
+                  month: "short",
+                  year: "numeric",
+                })}
+              </p>
+              <a
+                href={`/blog/${featuredPost.slug}`}
+                className="mt-6 inline-flex w-fit rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-700"
+              >
+                Read article
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {paginatedPosts.slice(1).map((post) => (
             <article
               key={post.id}
               className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
@@ -170,12 +177,12 @@ export default function BlogPage() {
                   {post.excerpt}
                 </p>
 
-                <button
-                  type="button"
+                <a
+                  href={`/blog/${post.slug}`}
                   className="mt-6 inline-flex rounded-full border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-800 transition hover:border-zinc-900"
                 >
                   Read more
-                </button>
+                </a>
               </div>
             </article>
           ))}
