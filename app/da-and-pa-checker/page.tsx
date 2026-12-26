@@ -5,9 +5,9 @@ import { useMemo, useState } from "react";
 
 type Result = {
   domain: string;
-  da: number;
-  pa: number;
-  spam: number;
+  da: number | null;
+  pa: number | null;
+  spam: number | null;
 };
 
 const faqs = [
@@ -27,14 +27,6 @@ const faqs = [
       "Spam Score indicates the percentage of characteristics that may be associated with risky or low-quality websites. A lower score is generally preferable.",
   },
 ];
-
-function scoreFromText(text: string, minimum: number, maximum: number) {
-  let hash = 0;
-  for (let index = 0; index < text.length; index += 1) {
-    hash = (hash * 31 + text.charCodeAt(index)) >>> 0;
-  }
-  return minimum + (hash % (maximum - minimum + 1));
-}
 
 function normalizeDomain(value: string) {
   const trimmed = value.trim();
@@ -77,7 +69,7 @@ export default function DaPaCheckerPage() {
       .catch(() => setError("Clipboard access is unavailable in this browser."));
   }
 
-  function runCheck() {
+  async function runCheck() {
     setError("");
     let domains = input
       .split(/\n|,/)
@@ -94,22 +86,30 @@ export default function DaPaCheckerPage() {
       return;
     }
 
-    if (removeDuplicates) {
-      domains = [...new Set(domains)];
-    }
+    if (removeDuplicates) domains = [...new Set(domains)];
 
     setLoading(true);
-    window.setTimeout(() => {
-      setResults(
-        domains.map((domain) => {
-          const da = scoreFromText(`da-${domain}`, 8, 92);
-          const pa = Math.max(1, Math.min(100, da - scoreFromText(`pa-${domain}`, 0, 18)));
-          const spam = scoreFromText(`spam-${domain}`, 0, 28);
-          return { domain, da, pa, spam };
-        }),
-      );
+    setResults([]);
+
+    try {
+      const response = await fetch("/api/domain-metrics", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ domains }),
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(data.error || "Unable to retrieve live domain metrics.");
+        return;
+      }
+
+      setResults(data.results);
+    } catch {
+      setError("Unable to connect to the live metrics service.");
+    } finally {
       setLoading(false);
-    }, 650);
+    }
   }
 
   function exportResults() {
@@ -118,9 +118,9 @@ export default function DaPaCheckerPage() {
       ["Domain", "Domain Authority", "Page Authority", "Spam Score"],
       ...results.map((result) => [
         result.domain,
-        String(result.da),
-        String(result.pa),
-        String(result.spam),
+        result.da?.toString() ?? "",
+        result.pa?.toString() ?? "",
+        result.spam != null ? `${result.spam}%` : "",
       ]),
     ];
     const csv = rows
@@ -239,9 +239,9 @@ export default function DaPaCheckerPage() {
                     {results.map((result) => (
                       <tr key={result.domain} className="border-t border-black/10">
                         <td className="px-5 py-4 font-bold">{result.domain}</td>
-                        <td className="px-5 py-4"><span className="rounded-full bg-[#f1f1f1] px-3 py-1.5 font-bold">{result.da}</span></td>
-                        <td className="px-5 py-4"><span className="rounded-full bg-[#f1f1f1] px-3 py-1.5 font-bold">{result.pa}</span></td>
-                        <td className="px-5 py-4"><span className="rounded-full bg-[#f1f1f1] px-3 py-1.5 font-bold">{result.spam}%</span></td>
+                        <td className="px-5 py-4"><span className="rounded-full bg-[#f1f1f1] px-3 py-1.5 font-bold">{result.da ?? "N/A"}</span></td>
+                        <td className="px-5 py-4"><span className="rounded-full bg-[#f1f1f1] px-3 py-1.5 font-bold">{result.pa ?? "N/A"}</span></td>
+                        <td className="px-5 py-4"><span className="rounded-full bg-[#f1f1f1] px-3 py-1.5 font-bold">{result.spam != null ? `${result.spam}%` : "N/A"}</span></td>
                       </tr>
                     ))}
                   </tbody>
